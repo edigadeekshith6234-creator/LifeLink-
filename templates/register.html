@@ -1,35 +1,178 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Donor Registration - LifeLink</title>
-
+    <title>Become a Donor | LifeLink</title>
     <link rel="stylesheet"
     href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background: #fff5f5;
+            font-family: 'Poppins', Arial, sans-serif;
+            margin: 0;
+            color: #333;
+        }
+
+        nav {
+            background: #b5122b;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav h2 { margin: 0; }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-wrapper {
+            padding: 40px 15px;
+        }
+
+        .register-card {
+            max-width: 520px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(120, 0, 0, 0.12);
+            border-top: 6px solid #d7193f;
+        }
+
+        .register-card h1 {
+            text-align: center;
+            color: #b5122b;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        form label {
+            display: block;
+            font-weight: 600;
+            margin: 15px 0 7px;
+        }
+
+        form input:not([type="checkbox"]),
+        form select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            font-size: 15px;
+            background: #fffafa;
+        }
+
+        form input:focus,
+        form select:focus {
+            outline: none;
+            border-color: #d7193f;
+            box-shadow: 0 0 0 3px rgba(215, 25, 63, 0.1);
+        }
+
+        .location-btn,
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .location-btn {
+            background: #fff0f2;
+            color: #b5122b;
+            border: 1px solid #e8a2af;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #e52d4e, #a90020);
+            color: white;
+        }
+
+        .location-btn:hover,
+        .submit-btn:hover {
+            opacity: 0.88;
+        }
+
+        .consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 20px;
+        }
+
+        .consent input {
+            margin-top: 4px;
+            accent-color: #c51232;
+        }
+
+        .success {
+            background: #e7f8ed;
+            color: #18783b;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #b5122b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 480px) {
+            nav { justify-content: center; }
+            .register-card { padding: 22px 17px; }
+            .nav-links { justify-content: center; }
+        }
+    </style>
 </head>
 
 <body>
 
-    <nav>
-        <h2>❤️ LifeLink</h2>
+<nav>
+    <h2>❤️ LifeLink</h2>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/register">Become a Donor</a>
+        <a href="/request-blood">Request Blood</a>
+    </div>
+</nav>
 
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/register">Become a Donor</a>
-            <a href="/request-blood">Request Blood</a>
-        </div>
-    </nav>
+<div class="register-wrapper">
+    <div class="register-card">
 
-    <div class="container">
-
-        <h1>Donor Registration</h1>
-
-        <p class="form-description">
-            Register yourself and help save lives.
+        <h1>❤️ Become a Donor</h1>
+        <p class="description">
+            Your one step can help save a life.
         </p>
 
         {% with messages = get_flashed_messages() %}
@@ -41,16 +184,10 @@
         <form method="POST">
 
             <label>Full Name</label>
-
-            <input
-                type="text"
-                name="name"
-                placeholder="Enter your full name"
-                required
-            >
+            <input type="text" name="name"
+                   placeholder="Enter your full name" required>
 
             <label>Blood Group</label>
-
             <select name="blood_group" required>
                 <option value="">Select Blood Group</option>
                 <option value="A+">A+</option>
@@ -64,92 +201,58 @@
             </select>
 
             <label>Mobile Number</label>
-
-            <input
-                type="tel"
-                name="phone"
-                placeholder="Enter mobile number"
-                required
-            >
+            <input type="tel" name="phone"
+                   placeholder="Enter mobile number" required>
 
             <label>Latitude</label>
-
-            <input
-                type="number"
-                step="any"
-                name="latitude"
-                id="latitude"
-                placeholder="Latitude"
-                required
-            >
+            <input type="number" step="any" name="latitude"
+                   id="latitude" placeholder="Latitude" required>
 
             <label>Longitude</label>
+            <input type="number" step="any" name="longitude"
+                   id="longitude" placeholder="Longitude" required>
 
-            <input
-                type="number"
-                step="any"
-                name="longitude"
-                id="longitude"
-                placeholder="Longitude"
-                required
-            >
-
-            <button type="button" onclick="getLocation()">
+            <button type="button" class="location-btn"
+                    onclick="getLocation()">
                 📍 Get My Location
             </button>
 
             <label class="consent">
-                <input
-                    type="checkbox"
-                    name="consent"
-                    value="yes"
-                    required
-                >
-                I agree to receive voluntary blood donation requests.
+                <input type="checkbox" name="consent"
+                       value="yes" required>
+                <span>I agree to receive voluntary blood donation requests.</span>
             </label>
 
-            <button type="submit">
-                Register as Donor
+            <button type="submit" class="submit-btn">
+                Register as Donor ❤️
             </button>
 
         </form>
 
-        <p style="text-align:center; margin-top:20px;">
-            <a href="/">Back to Home</a>
-        </p>
-
+        <a href="/" class="back-link">← Back to Home</a>
     </div>
+</div>
 
-    <script>
-        function getLocation() {
-
-            if (navigator.geolocation) {
-
-                navigator.geolocation.getCurrentPosition(
-
-                    function(position) {
-
-                        document.getElementById("latitude").value =
-                            position.coords.latitude;
-
-                        document.getElementById("longitude").value =
-                            position.coords.longitude;
-
-                        alert("Location captured successfully!");
-
-                    },
-
-                    function(error) {
-                        alert("Unable to get location. Please allow location access.");
-                    }
-
-                );
-
-            } else {
-                alert("Your browser does not support location.");
+<script>
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                document.getElementById("latitude").value =
+                    position.coords.latitude;
+                document.getElementById("longitude").value =
+                    position.coords.longitude;
+                alert("Location captured successfully!");
+            },
+            function() {
+                alert("Unable to get location. Please allow location access.");
             }
-        }
-    </script>
+        );
+    } else {
+        alert("Your browser does not support location.");
+    }
+}
+</script>
 
 </body>
 </html>
