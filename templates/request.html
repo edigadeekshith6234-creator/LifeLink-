@@ -1,15 +1,159 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Emergency Blood Request - LifeLink</title>
+    <title>Request Blood | LifeLink</title>
 
     <link rel="stylesheet"
     href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #fff5f5;
+            font-family: 'Poppins', Arial, sans-serif;
+            margin: 0;
+            color: #333;
+        }
+
+        nav {
+            background: #b5122b;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav h2 { margin: 0; }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .request-wrapper {
+            padding: 40px 15px;
+        }
+
+        .request-card {
+            max-width: 540px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(120, 0, 0, 0.12);
+            border-top: 6px solid #d7193f;
+        }
+
+        .request-card h1 {
+            text-align: center;
+            color: #b5122b;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            text-align: center;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .emergency-note {
+            background: #fff0f2;
+            border-left: 4px solid #d7193f;
+            color: #a90020;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        form label {
+            display: block;
+            font-weight: 600;
+            margin: 15px 0 7px;
+        }
+
+        form input:not([type="hidden"]),
+        form select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            font-size: 15px;
+            background: #fffafa;
+        }
+
+        form input:focus,
+        form select:focus {
+            outline: none;
+            border-color: #d7193f;
+            box-shadow: 0 0 0 3px rgba(215, 25, 63, 0.1);
+        }
+
+        .location-btn,
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .location-btn {
+            background: #fff0f2;
+            color: #b5122b;
+            border: 1px solid #e8a2af;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #e52d4e, #a90020);
+            color: white;
+        }
+
+        .location-status {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .success {
+            background: #e7f8ed;
+            color: #18783b;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #b5122b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 480px) {
+            nav { justify-content: center; }
+            .request-card { padding: 22px 17px; }
+            .nav-links { justify-content: center; }
+        }
+    </style>
 </head>
 
 <body>
@@ -24,101 +168,81 @@
     </div>
 </nav>
 
-<div class="container">
+<div class="request-wrapper">
+    <div class="request-card">
 
-    <h1>Emergency Blood Request</h1>
+        <h1>🩸 Request Blood</h1>
 
-    <p class="form-description">
-        Find matching blood donors near your hospital.
-    </p>
-
-    {% with messages = get_flashed_messages() %}
-        {% for message in messages %}
-            <p class="success">{{ message }}</p>
-        {% endfor %}
-    {% endwith %}
-
-    <form method="POST" id="requestForm">
-
-        <label>Patient Name</label>
-
-        <input
-            type="text"
-            name="patient_name"
-            placeholder="Enter patient name"
-            required
-        >
-
-        <label>Required Blood Group</label>
-
-        <select name="blood_group" required>
-            <option value="">Select Blood Group</option>
-            <option value="A+">A+</option>
-            <option value="A-">A-</option>
-            <option value="B+">B+</option>
-            <option value="B-">B-</option>
-            <option value="O+">O+</option>
-            <option value="O-">O-</option>
-            <option value="AB+">AB+</option>
-            <option value="AB-">AB-</option>
-        </select>
-
-        <label>Hospital Name</label>
-
-        <input
-            type="text"
-            name="hospital"
-            placeholder="Enter hospital name"
-            required
-        >
-
-        <label>Number of Units Required</label>
-
-        <input
-            type="number"
-            name="units"
-            min="1"
-            max="20"
-            placeholder="Enter number of units"
-            required
-        >
-
-        <label>Hospital Location</label>
-
-        <input
-            type="hidden"
-            name="latitude"
-            id="latitude"
-            required
-        >
-
-        <input
-            type="hidden"
-            name="longitude"
-            id="longitude"
-            required
-        >
-
-        <button type="button" onclick="getLocation()">
-            📍 Get Hospital Location
-        </button>
-
-        <p id="locationStatus" style="text-align:center;">
-            Please capture the hospital location.
+        <p class="description">
+            Find matching blood donors near your hospital.
         </p>
 
-        <button type="submit">
-            Find Nearby Donors
-        </button>
+        <div class="emergency-note">
+            ❤️ Every request matters. Provide accurate details to help
+            identify potential matching donors.
+        </div>
 
-    </form>
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="success">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
 
+        <form method="POST" id="requestForm">
+
+            <label>Patient Name</label>
+            <input type="text" name="patient_name"
+                   placeholder="Enter patient name" required>
+
+            <label>Required Blood Group</label>
+            <select name="blood_group" required>
+                <option value="">Select Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+            </select>
+
+            <label>Hospital Name</label>
+            <input type="text" name="hospital"
+                   placeholder="Enter hospital name" required>
+
+            <label>Number of Units Required</label>
+            <input type="number" name="units"
+                   min="1" max="20"
+                   placeholder="Enter number of units" required>
+
+            <label>Hospital Location</label>
+
+            <input type="hidden" name="latitude" id="latitude" required>
+            <input type="hidden" name="longitude" id="longitude" required>
+
+            <button type="button" class="location-btn"
+                    onclick="getLocation()">
+                📍 Get Hospital Location
+            </button>
+
+            <p id="locationStatus" class="location-status">
+                Please capture the hospital location.
+            </p>
+
+            <button type="submit" class="submit-btn">
+                Find Nearby Donors ❤️
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">← Back to Home</a>
+
+    </div>
 </div>
 
 <script>
-
 function getLocation() {
-
     const status = document.getElementById("locationStatus");
 
     if (!navigator.geolocation) {
@@ -129,31 +253,26 @@ function getLocation() {
     status.textContent = "Getting your location...";
 
     navigator.geolocation.getCurrentPosition(
-
         function(position) {
-
             document.getElementById("latitude").value =
                 position.coords.latitude;
 
             document.getElementById("longitude").value =
                 position.coords.longitude;
 
-            status.textContent = "Hospital location captured successfully!";
-
+            status.textContent =
+                "Hospital location captured successfully!";
         },
-
         function() {
             status.textContent =
                 "Location access denied. Please allow location access.";
         }
-
     );
 }
 
 document.getElementById("requestForm").addEventListener(
     "submit",
     function(event) {
-
         if (
             !document.getElementById("latitude").value ||
             !document.getElementById("longitude").value
@@ -161,10 +280,8 @@ document.getElementById("requestForm").addEventListener(
             event.preventDefault();
             alert("Please capture the hospital location first.");
         }
-
     }
 );
-
 </script>
 
 </body>
