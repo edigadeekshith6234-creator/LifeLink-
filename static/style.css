@@ -1,0 +1,339 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #25243a;
+    background: #fffafa;
+}
+
+.navbar {
+    min-height: 75px;
+    padding: 15px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.logo {
+    color: #d7193f;
+    font-size: 27px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: #d7193f;
+}
+
+.hero {
+    min-height: 510px;
+    padding: 75px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background: linear-gradient(120deg, #fff0f2, #ffe0e5);
+}
+
+.hero-content {
+    max-width: 580px;
+}
+
+.tag {
+    display: inline-block;
+    background: #ffe0e5;
+    color: #d7193f;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin: 22px 0;
+    color: #29283c;
+}
+
+.hero h1 span {
+    color: #d7193f;
+}
+
+.hero-content > p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #d7193f;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #a90e30;
+    transform: translateY(-3px);
+}
+
+.btn.secondary {
+    background: white;
+    color: #d7193f;
+    border: 1px solid #d7193f;
+}
+
+.hero-note {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #777;
+}
+
+.hero-visual {
+    width: 330px;
+    height: 330px;
+    min-width: 260px;
+    border-radius: 50%;
+    background: #f6b9c5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: 20px auto;
+}
+
+.blood-circle {
+    width: 245px;
+    height: 245px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #e52c50, #b50930);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(170,0,40,0.25);
+}
+
+.blood-icon {
+    font-size: 52px;
+}
+
+.blood-circle h2 {
+    font-size: 24px;
+    margin: 8px;
+}
+
+.blood-circle p {
+    font-size: 12px;
+}
+
+.floating-heart {
+    position: absolute;
+    top: 12px;
+    right: 10px;
+    background: white;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 25px;
+}
+
+.floating-plus {
+    position: absolute;
+    bottom: 20px;
+    left: 5px;
+    background: white;
+    color: #d7193f;
+    border-radius: 50%;
+    padding: 15px 20px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.about {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin: 18px 0 10px;
+}
+
+.section-heading p {
+    color: #777;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    padding: 30px 25px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    border-bottom: 4px solid #d7193f;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(215,25,63,0.12);
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: #d7193f;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #777;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.cta {
+    text-align: center;
+    padding: 65px 20px;
+    background: #a90e30;
+    color: white;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    margin-bottom: 25px;
+    color: #ffe0e5;
+}
+
+.cta .btn {
+    background: white;
+    color: #b50930;
+}
+
+footer {
+    text-align: center;
+    background: #242238;
+    color: white;
+    padding: 35px 15px;
+}
+
+footer h2 {
+    color: #ff526f;
+    margin-bottom: 8px;
+}
+
+footer p {
+    font-size: 13px;
+    color: #ddd;
+    margin: 7px;
+}
+
+.copyright {
+    margin-top: 20px;
+}
+
+@media (max-width: 750px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px 10px;
+    }
+
+    .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 20px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        width: 280px;
+        height: 280px;
+        min-width: 0;
+    }
+
+    .blood-circle {
+        width: 210px;
+        height: 210px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .cta h2 {
+        font-size: 24px;
+    }
+}
