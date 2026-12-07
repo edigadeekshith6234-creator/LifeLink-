@@ -1,72 +1,97 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LifeLink - Blood Donor Finder</title>
+    <title>LifeLink | Save Lives Together</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <nav>
-        <h2>❤️ LifeLink</h2>
+<nav class="navbar">
+    <a href="/" class="logo">❤️ LifeLink</a>
 
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/register">Become a Donor</a>
-            <a href="/request-blood">Request Blood</a>
-        </div>
-    </nav>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/register">Become a Donor</a>
+        <a href="/request-blood">Request Blood</a>
+    </div>
+</nav>
 
-    <section class="hero">
+<header class="hero">
+    <div class="hero-content">
+        <span class="tag">❤️ EVERY DROP COUNTS</span>
 
-        <h1>Donate Blood, Save Lives</h1>
+        <h1>Donate Blood.<br><span>Save Lives.</span></h1>
 
         <p>
-            Find nearby blood donors during emergencies.
-            Every drop can make a difference.
+            A simple connection can make a life-changing difference.
+            Find nearby blood donors and help people when they need it most.
         </p>
 
         <div class="buttons">
-            <a href="/register" class="btn">Become a Donor</a>
-            <a href="/request-blood" class="btn secondary">
-                Request Blood
-            </a>
+            <a href="/register" class="btn">Become a Donor →</a>
+            <a href="/request-blood" class="btn secondary">Request Blood</a>
         </div>
 
-    </section>
+        <div class="hero-note">
+            🩸 Connecting donors and people in need
+        </div>
+    </div>
 
-    <section class="about">
+    <div class="hero-visual">
+        <div class="blood-circle">
+            <div class="blood-icon">🩸</div>
+            <h2>Be someone's<br>lifeline</h2>
+            <p>Donate • Care • Save</p>
+        </div>
+        <div class="floating-heart">❤️</div>
+        <div class="floating-plus">✚</div>
+    </div>
+</header>
 
-        <h2>How LifeLink Works</h2>
+<section class="about">
+    <div class="section-heading">
+        <span class="tag">HOW IT WORKS</span>
+        <h2>Making blood donation easier</h2>
+        <p>Three simple steps to make a difference.</p>
+    </div>
 
-        <div class="cards">
-
-            <div class="card">
-                <h3>🩸 Register</h3>
-                <p>Register yourself as a blood donor.</p>
-            </div>
-
-            <div class="card">
-                <h3>📍 Find Donors</h3>
-                <p>Find matching donors within 10 KM.</p>
-            </div>
-
-            <div class="card">
-                <h3>🔔 Notifications</h3>
-                <p>Connect with willing donors during emergencies.</p>
-            </div>
-
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">🩸</div>
+            <h3>01. Register</h3>
+            <p>Register as a donor and share your blood group and location.</p>
         </div>
 
-    </section>
+        <div class="card">
+            <div class="card-icon">📍</div>
+            <h3>02. Find Donors</h3>
+            <p>Discover matching, available donors within the search radius.</p>
+        </div>
 
-    <footer>
-        <p>© 2026 LifeLink | Blood Donor Finder System</p>
-    </footer>
+        <div class="card">
+            <div class="card-icon">🤝</div>
+            <h3>03. Connect</h3>
+            <p>Connect with willing donors and coordinate through the hospital.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Someone may need your help today.</h2>
+    <p>Your willingness to donate can make a meaningful difference.</p>
+    <a href="/register" class="btn">Join LifeLink ❤️</a>
+</section>
+
+<footer>
+    <h2>❤️ LifeLink</h2>
+    <p>Connecting hearts. Supporting lives.</p>
+    <p class="copyright">© 2026 LifeLink | Blood Donor Finder System</p>
+</footer>
 
 </body>
 </html>
