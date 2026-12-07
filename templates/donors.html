@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Matching Donors - LifeLink</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>❤️ LifeLink</h2>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/register">Become a Donor</a>
+        <a href="/request-blood">Request Blood</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>Nearby Matching Donors</h1>
+
+    <p>Required Blood Group: <strong>{{ blood_group }}</strong></p>
+
+    <p>Hospital: {{ hospital }}</p>
+
+    <p>Units Required: {{ units }}</p>
+
+    <hr>
+
+    {% if donors %}
+
+        <h2 style="color:green; margin-top:20px;">
+            {{ donors|length }} Potential Matching Donor(s) Found
+        </h2>
+
+        {% for donor in donors %}
+
+            <div class="donor-card">
+
+                <h3>{{ donor.name }}</h3>
+
+                <p>Blood Group: {{ donor.blood_group }}</p>
+
+                <p>Distance: {{ donor.distance }} km</p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h3 style="color:#c62828; margin-top:20px;">
+            No matching donors found within 10 km.
+        </h3>
+
+        <p>Please contact a hospital blood bank for assistance.</p>
+
+    {% endif %}
+
+    <a href="/request-blood" class="btn">
+        Submit Another Request
+    </a>
+
+    <a href="/" class="btn">
+        Back Home
+    </a>
+
+    <p style="margin-top:20px; font-size:13px; color:#666;">
+        These are potential donors, not confirmed blood availability.
+        Hospitals and blood banks must verify donor eligibility,
+        availability and blood compatibility before transfusion.
+    </p>
+
+</div>
+
+</body>
+</html>
