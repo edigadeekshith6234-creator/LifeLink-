@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Registration - LifeLink</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>❤️ LifeLink</h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/register">Become a Donor</a>
+            <a href="/request-blood">Request Blood</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <h1>Donor Registration</h1>
+
+        <p class="form-description">
+            Register yourself and help save lives.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="success">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label>Blood Group</label>
+
+            <select name="blood_group" required>
+                <option value="">Select Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+            </select>
+
+            <label>Mobile Number</label>
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Enter mobile number"
+                required
+            >
+
+            <label>Latitude</label>
+
+            <input
+                type="number"
+                step="any"
+                name="latitude"
+                id="latitude"
+                placeholder="Latitude"
+                required
+            >
+
+            <label>Longitude</label>
+
+            <input
+                type="number"
+                step="any"
+                name="longitude"
+                id="longitude"
+                placeholder="Longitude"
+                required
+            >
+
+            <button type="button" onclick="getLocation()">
+                📍 Get My Location
+            </button>
+
+            <label class="consent">
+                <input
+                    type="checkbox"
+                    name="consent"
+                    value="yes"
+                    required
+                >
+                I agree to receive voluntary blood donation requests.
+            </label>
+
+            <button type="submit">
+                Register as Donor
+            </button>
+
+        </form>
+
+        <p style="text-align:center; margin-top:20px;">
+            <a href="/">Back to Home</a>
+        </p>
+
+    </div>
+
+    <script>
+        function getLocation() {
+
+            if (navigator.geolocation) {
+
+                navigator.geolocation.getCurrentPosition(
+
+                    function(position) {
+
+                        document.getElementById("latitude").value =
+                            position.coords.latitude;
+
+                        document.getElementById("longitude").value =
+                            position.coords.longitude;
+
+                        alert("Location captured successfully!");
+
+                    },
+
+                    function(error) {
+                        alert("Unable to get location. Please allow location access.");
+                    }
+
+                );
+
+            } else {
+                alert("Your browser does not support location.");
+            }
+        }
+    </script>
+
+</body>
+</html>
