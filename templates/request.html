@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency Blood Request - LifeLink</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>❤️ LifeLink</h2>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/register">Become a Donor</a>
+        <a href="/request-blood">Request Blood</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>Emergency Blood Request</h1>
+
+    <p class="form-description">
+        Find matching blood donors near your hospital.
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="success">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" id="requestForm">
+
+        <label>Patient Name</label>
+
+        <input
+            type="text"
+            name="patient_name"
+            placeholder="Enter patient name"
+            required
+        >
+
+        <label>Required Blood Group</label>
+
+        <select name="blood_group" required>
+            <option value="">Select Blood Group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+        </select>
+
+        <label>Hospital Name</label>
+
+        <input
+            type="text"
+            name="hospital"
+            placeholder="Enter hospital name"
+            required
+        >
+
+        <label>Number of Units Required</label>
+
+        <input
+            type="number"
+            name="units"
+            min="1"
+            max="20"
+            placeholder="Enter number of units"
+            required
+        >
+
+        <label>Hospital Location</label>
+
+        <input
+            type="hidden"
+            name="latitude"
+            id="latitude"
+            required
+        >
+
+        <input
+            type="hidden"
+            name="longitude"
+            id="longitude"
+            required
+        >
+
+        <button type="button" onclick="getLocation()">
+            📍 Get Hospital Location
+        </button>
+
+        <p id="locationStatus" style="text-align:center;">
+            Please capture the hospital location.
+        </p>
+
+        <button type="submit">
+            Find Nearby Donors
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+function getLocation() {
+
+    const status = document.getElementById("locationStatus");
+
+    if (!navigator.geolocation) {
+        status.textContent = "Location is not supported by your browser.";
+        return;
+    }
+
+    status.textContent = "Getting your location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            document.getElementById("latitude").value =
+                position.coords.latitude;
+
+            document.getElementById("longitude").value =
+                position.coords.longitude;
+
+            status.textContent = "Hospital location captured successfully!";
+
+        },
+
+        function() {
+            status.textContent =
+                "Location access denied. Please allow location access.";
+        }
+
+    );
+}
+
+document.getElementById("requestForm").addEventListener(
+    "submit",
+    function(event) {
+
+        if (
+            !document.getElementById("latitude").value ||
+            !document.getElementById("longitude").value
+        ) {
+            event.preventDefault();
+            alert("Please capture the hospital location first.");
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
