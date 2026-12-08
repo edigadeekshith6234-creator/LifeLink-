@@ -165,6 +165,15 @@
         <a href="/">Home</a>
         <a href="/register">Become a Donor</a>
         <a href="/request-blood">Request Blood</a>
+
+        {% if logged_in %}
+            <a href="/notifications">
+                🔔 Notifications ({{ unread_count }})
+            </a>
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Donor Login</a>
+        {% endif %}
     </div>
 </nav>
 
