@@ -5,8 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Become a Donor | LifeLink</title>
+
     <link rel="stylesheet"
     href="{{ url_for('static', filename='style.css') }}">
+
     <style>
         body {
             background: #fff5f5;
@@ -40,9 +42,7 @@
             font-weight: bold;
         }
 
-        .register-wrapper {
-            padding: 40px 15px;
-        }
+        .register-wrapper { padding: 40px 15px; }
 
         .register-card {
             max-width: 520px;
@@ -50,7 +50,7 @@
             background: white;
             padding: 30px;
             border-radius: 18px;
-            box-shadow: 0 8px 30px rgba(120, 0, 0, 0.12);
+            box-shadow: 0 8px 30px rgba(120,0,0,.12);
             border-top: 6px solid #d7193f;
         }
 
@@ -87,11 +87,10 @@
         form select:focus {
             outline: none;
             border-color: #d7193f;
-            box-shadow: 0 0 0 3px rgba(215, 25, 63, 0.1);
+            box-shadow: 0 0 0 3px rgba(215,25,63,.1);
         }
 
-        .location-btn,
-        .submit-btn {
+        .location-btn, .submit-btn {
             width: 100%;
             border: none;
             padding: 14px;
@@ -109,13 +108,8 @@
         }
 
         .submit-btn {
-            background: linear-gradient(135deg, #e52d4e, #a90020);
+            background: linear-gradient(135deg,#e52d4e,#a90020);
             color: white;
-        }
-
-        .location-btn:hover,
-        .submit-btn:hover {
-            opacity: 0.88;
         }
 
         .consent {
@@ -148,7 +142,7 @@
             font-weight: bold;
         }
 
-        @media(max-width: 480px) {
+        @media(max-width:480px) {
             nav { justify-content: center; }
             .register-card { padding: 22px 17px; }
             .nav-links { justify-content: center; }
@@ -164,6 +158,7 @@
         <a href="/">Home</a>
         <a href="/register">Become a Donor</a>
         <a href="/request-blood">Request Blood</a>
+        <a href="/login">Donor Login</a>
     </div>
 </nav>
 
@@ -204,6 +199,13 @@
             <input type="tel" name="phone"
                    placeholder="Enter mobile number" required>
 
+            <label>Create Password</label>
+            <input type="password" name="password"
+                   placeholder="Minimum 8 characters"
+                   minlength="8"
+                   autocomplete="new-password"
+                   required>
+
             <label>Latitude</label>
             <input type="number" step="any" name="latitude"
                    id="latitude" placeholder="Latitude" required>
@@ -224,12 +226,18 @@
             </label>
 
             <button type="submit" class="submit-btn">
-                Register as Donor ❤️
+                Create Donor Account ❤️
             </button>
 
         </form>
 
+        <p style="text-align:center;margin-top:20px;">
+            Already registered?
+            <a href="/login" style="color:#b5122b;">Login here</a>
+        </p>
+
         <a href="/" class="back-link">← Back to Home</a>
+
     </div>
 </div>
 
