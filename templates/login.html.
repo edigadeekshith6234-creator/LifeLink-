@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Donor Login | LifeLink</title>
+    <style>
+        body {
+            margin: 0;
+            background: #fff5f5;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+        nav {
+            background: #b5122b;
+            color: white;
+            padding: 18px 7%;
+        }
+        .card {
+            max-width: 400px;
+            margin: 65px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            border-top: 6px solid #d7193f;
+            box-shadow: 0 8px 30px rgba(120,0,0,.12);
+        }
+        h1 {
+            color: #b5122b;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin: 18px 0 7px;
+            font-weight: bold;
+        }
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #c51232;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .message {
+            background: #fff0f2;
+            padding: 10px;
+            border-radius: 7px;
+        }
+        a {
+            color: #b5122b;
+            text-decoration: none;
+        }
+        .bottom {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<nav><h2>❤️ LifeLink</h2></nav>
+
+<div class="card">
+    <h1>Donor Login</h1>
+    <p style="text-align:center;color:#777">
+        Login to view your notifications.
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Mobile Number</label>
+        <input type="tel" name="phone"
+               placeholder="Registered mobile number" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Enter your password"
+               autocomplete="current-password" required>
+
+        <button type="submit">Login ❤️</button>
+    </form>
+
+    <p class="bottom">
+        New donor? <a href="/register">Create an account</a>
+    </p>
+    <p class="bottom"><a href="/">← Back to Home</a></p>
+</div>
+</body>
+</html>
